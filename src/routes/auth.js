@@ -1,11 +1,15 @@
 import express from 'express';
 import passport from 'passport';
-import { googleCallback, getMe, logout } from '../controllers/authController.js';
+import { register, login, googleCallback, getMe, logout } from '../controllers/authController.js';
 import { protect } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Google OAuth routes
+// Email/password auth routes
+router.post('/register', register);
+router.post('/login', login);
+
+// Google OAuth routes (optional — works only with real credentials)
 router.get(
   '/google',
   passport.authenticate('google', { scope: ['profile', 'email'] })
